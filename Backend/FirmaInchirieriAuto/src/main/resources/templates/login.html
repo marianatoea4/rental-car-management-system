@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="">
+<head>
+    <meta charset="UTF-8">
+    <title>Autentificare - Firma Inchirieri Auto</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<h1>Autentificare</h1>
+<form action="/login" method="post">
+    <div>
+        <input type="email" name="email" placeholder="Adresa de email" required>
+    </div>
+    <div>
+        <input type="password" name="parola" placeholder="Parola" required>
+    </div>
+    <div>
+        <input type="submit" value="Conectează-te">
+    </div>
+</form>
+
+<div class="eroare" th:if="${eroare}" th:text="${eroare}"></div>
+
+</body>
+</script>
+</html>

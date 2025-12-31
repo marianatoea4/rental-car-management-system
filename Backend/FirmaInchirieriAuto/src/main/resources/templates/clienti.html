@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista clienților</title>
+</head>
+<body>
+<h1>Clienți</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>Prenume</th>
+        <th>Telefon</th>
+        <th>Email</th>
+    </tr>
+    <tr th:each="client : ${listaClienti}">
+        <td th:text="${client.id}"></td>
+        <td th:text="${client.nume}"></td>
+        <td th:text="${client.prenume}"></td>
+        <td th:text="${client.telefon}"></td>
+        <td th:text="${client.email}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

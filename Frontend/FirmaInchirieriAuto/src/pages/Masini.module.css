@@ -1,0 +1,147 @@
+.container {
+  padding: 100px 40px 40px 40px;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.header {
+  position: relative;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  margin: 0;
+  text-align: left;
+  color: #2c3e50;
+  font-size: 2rem;
+}
+
+.button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.1s;
+  color: white;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.addBtn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  background-color: #2ecc71;
+}
+
+.addBtn:hover {
+  background-color: #27ae60;
+}
+
+.rentBtn {
+  background-color: #3498db;
+}
+.rentBtn:hover {
+  background-color: #2980b9;
+}
+
+.editBtn {
+  background-color: #f39c12;
+}
+.editBtn:hover {
+  background-color: #d35400;
+}
+
+.deleteBtn {
+  background-color: #e74c3c;
+}
+.deleteBtn:hover {
+  background-color: #c0392b;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.carHeader {
+  margin-bottom: 15px;
+}
+
+.carTitle {
+  margin: 0 0 8px 0;
+  color: #34495e;
+  font-size: 1.4rem;
+}
+
+.badge {
+  background-color: #ecf0f1;
+  color: #7f8c8d;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.details {
+  color: #7f8c8d;
+  font-size: 0.95rem;
+  margin: 5px 0;
+}
+
+.detailsMeta {
+  font-size: 0.9em;
+  color: #bdc3c7;
+}
+
+.footer {
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+.price span {
+  font-size: 0.6em;
+  color: #95a5a6;
+  font-weight: normal;
+}
+
+.actionsGroup {
+  display: flex;
+  gap: 10px;
+}

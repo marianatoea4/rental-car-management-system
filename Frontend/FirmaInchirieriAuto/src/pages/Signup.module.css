@@ -1,0 +1,91 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-size: cover;
+  background-attachment: fixed;
+  color: white;
+}
+
+.signupContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background: url("../assets/background2.png") no-repeat center center fixed;
+  background-size: cover;
+  overflow-y: scroll;
+}
+
+.signupCard {
+  background-color: rgba(21, 36, 79, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+  padding: 40px 50px;
+  width: 400px;
+  text-align: center;
+  margin-top: 675px;
+  margin-bottom: 50px;
+}
+
+.h2 {
+  margin-top: 5px;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.label {
+  text-align: left;
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #ccc;
+  font-weight: bold;
+  font-size: medium;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(12, 25, 58, 1);
+  color: white;
+}
+
+.input::placeholder {
+  color: #aaa;
+}
+
+.button {
+  background-color: rgba(12, 25, 58, 1);
+}
+
+.button:hover {
+  background-color: rgba(109, 128, 181, 1);
+}
+
+.error {
+  color: red;
+}
+
+.img {
+  width: 60px;
+  margin-bottom: 5px;
+}
+
+.p {
+  margin-top: 12;
+}
+
+.a {
+  color: #aee;
+}
