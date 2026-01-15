@@ -18,11 +18,11 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Rute Publice */}
+        {/* Rute publice */}
         <Route path="/" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Rute Protejate + Layout Comun */}
+        {/* Rute protejate + Layout comun */}
         <Route element={<MainLayout />}>
           <Route
             path="/dashboard"
@@ -117,6 +117,8 @@ function App() {
             }
           />
         </Route>
+
+        <Route path="*" element={<div>404 Not Found</div>} />
       </Routes>
     </BrowserRouter>
   );

@@ -5,14 +5,14 @@ import { rentalService } from "../services/rentalService";
 import styles from "./Dashboard.module.css";
 import type { Masina } from "../types/Masina";
 import { RentModal } from "../components/RentModal";
-import { StatCard } from "../components/StatCard"; // Refolosim componenta ta!
+import { StatCard } from "../components/StatCard";
 
 export default function ClientDashboard() {
   const user = getLoggedUser();
-  const userId =
-    user?.utilizatorID || (user as any)?.clientID || (user as any)?.userID;
 
-  // State-uri
+  const userId = (user as any)?.clientID || user?.utilizatorID;
+
+  // state-uri
   const [stats, setStats] = useState<any>(null);
   const [buget, setBuget] = useState(500);
   const [categorie, setCategorie] = useState("");
@@ -23,13 +23,19 @@ export default function ClientDashboard() {
 
   useEffect(() => {
     if (userId) {
-      // 1. Incarca statistici
+      console.log("DEBUG Dashboard: Fetching stats for clientID:", userId);
+
       fetch(`http://localhost:8080/api/dashboard/client/${userId}`)
-        .then((res) => res.json())
-        .then(setStats)
+        .then((res) => {
+          if (!res.ok) throw new Error("Eroare la incarcare statistici");
+          return res.json();
+        })
+        .then((data) => {
+          console.log("DEBUG Stats:", data);
+          setStats(data);
+        })
         .catch(console.error);
 
-      // 2. Incarca categorii
       carService.getCategories().then(setCategoriiList).catch(console.error);
     }
   }, [userId]);
@@ -39,11 +45,18 @@ export default function ClientDashboard() {
     try {
       let url = `http://localhost:8080/api/masini/recomandari?buget=${buget}`;
       if (categorie) url += `&categorieId=${categorie}`;
+
       const res = await fetch(url);
+      if (!res.ok)
+        throw new Error(
+          "Eroare la cautare masini (Endpoint-ul /recomandari exista?)"
+        );
+
       const data = await res.json();
       setRezultate(data);
     } catch (err) {
       console.error(err);
+      alert("Nu am putut efectua căutarea.");
     }
   };
 
@@ -62,8 +75,8 @@ export default function ClientDashboard() {
         dataFinal: e,
       });
       alert("Rezervat cu succes!");
-      setRezultate(null); // Resetam cautarea
-      // Reincarcam statisticile ca sa creasca contorul
+      setRezultate(null); // resetez cautarea
+
       fetch(`http://localhost:8080/api/dashboard/client/${userId}`)
         .then((r) => r.json())
         .then(setStats);
@@ -87,17 +100,20 @@ export default function ClientDashboard() {
         <div className={styles.statsGrid}>
           <StatCard
             title="Rezervări total"
-            value={stats.istoricTotal}
+            // Cheia din Java este "istoricTotal"
+            value={stats.istoricTotal || 0}
             color="#8e44ad"
           />
           <StatCard
             title="Rezervări active"
-            value={stats.activeAcum}
+            // Cheia din Java este "activeAcum"
+            value={stats.activeAcum || 0}
             color={stats.activeAcum > 0 ? "#27ae60" : "#95a5a6"}
           />
           <StatCard
             title="Mașini disponibile acum"
-            value={stats.masiniDisponibile}
+            // Cheia din Java este "masiniDisponibile"
+            value={stats.masiniDisponibile || 0}
             color="#3498db"
           />
         </div>
@@ -105,7 +121,7 @@ export default function ClientDashboard() {
 
       {/* 2. ZONA DE CAUTARE (HERO) */}
       <div className={styles.searchCard}>
-        <div className={styles.searchTitle}>🔍 Găsește mașina perfectă</div>
+        <div className={styles.searchTitle}> Găsește mașina perfectă</div>
         <form onSubmit={handleSearch}>
           <div className={styles.rangeContainer}>
             <div
@@ -220,7 +236,7 @@ export default function ClientDashboard() {
               }}
             >
               Nu am găsit mașini conform criteriilor tale. Încearcă să mărești
-              bugetul! 💸
+              bugetul!
             </div>
           )}
         </div>

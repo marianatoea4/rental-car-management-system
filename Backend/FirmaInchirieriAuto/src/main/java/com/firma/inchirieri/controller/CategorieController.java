@@ -10,13 +10,13 @@ package com.firma.inchirieri.controller;
 import com.firma.inchirieri.model.CategorieMasina;
 import com.firma.inchirieri.repository.CategorieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException; // <--- IMPORT OBLIGATORIU
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.regex.Pattern;
 
-@RestController // Indica faptul ca aceasta clasa raspunde cu date JSON la cereri HTTP
+@RestController // indica faptul ca aceasta clasa raspunde cu date JSON la cereri HTTP
 @RequestMapping("/api/categorii") // Ruta de baza
 @CrossOrigin(origins = "http://localhost:5173")
 public class CategorieController {
@@ -24,18 +24,18 @@ public class CategorieController {
     @Autowired
     private CategorieRepository repo;
 
-    // Lista tuturor categoriilor disponibile
-    // Folosite pentru popularea dropdown-urile din formulare
+    // lista tuturor categoriilor disponibile
+    // folosite pentru popularea dropdown-urile din formulare
     @GetMapping
     public List<CategorieMasina> getAll() {
         return repo.findAllNative();
     }
 
-    // Adaugare categorie noua
+    // adaugare categorie noua
     @PostMapping
     public ResponseEntity<?> add(@RequestBody CategorieMasina c) {
         try {
-            // Validare simpla in controller
+            // validare simpla in controller
 
             /// validare denumire
             String denumireCurata = (c.getDenumire() != null) ? c.getDenumire().trim() : ""; // curat spatiile inutile
@@ -59,15 +59,15 @@ public class CategorieController {
             }
 
             /// validare descriere
-            if (c.getDescriere() != null && c.getDescriere().length() > 255) {
+            if (c.getDescriere() != null && c.getDescriere().length() > 250) {
                 return ResponseEntity.badRequest().body("Descrierea este prea lungă! (Maxim 250 caractere)");
             }
 
-            // Inserare categorie noua
+            // inserare categorie noua
             repo.insertNative(c.getDenumire(), c.getDescriere());
             return ResponseEntity.ok("Categorie adăugată!");
         } catch (DataIntegrityViolationException e) {
-            // Aici prind duplicatul - constrangere Unique din baza de date
+            // aici prind duplicatul - constrangere Unique din baza de date
             return ResponseEntity.badRequest().body("Categoria '" + c.getDenumire() + "' există deja!");
         } catch (Exception e) {
             // Alte erori neprevazute

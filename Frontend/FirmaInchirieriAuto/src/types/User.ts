@@ -1,11 +1,3 @@
-/*export interface IUser {
-  utilizatorID: number;
-  email: string;
-  parola: string;
-  rol: string;
-  clientID: number;
-  angajatID: number;
-}*/
 export interface IUser {
   utilizatorID: number;
   email: string;

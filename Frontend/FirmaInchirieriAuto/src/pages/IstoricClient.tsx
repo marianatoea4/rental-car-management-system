@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getLoggedUser } from "../services/authService";
 import { rentalService } from "../services/rentalService";
 import type { InchiriereDTO } from "../types/Inchiriere";
-import styles from "./Inchirieri.module.css"; // Refolosim stilul de la tabelul Managerului
+import styles from "./Inchirieri.module.css";
 
 export default function IstoricClient() {
   const user = getLoggedUser();
@@ -12,9 +12,9 @@ export default function IstoricClient() {
   useEffect(() => {
     const fetchHistory = async () => {
       if (user && user.rol === "CLIENT") {
-        // Truc: luam ID-ul corect (id, clientID sau userID)
-        const userId =
-          user.utilizatorID || (user as any).clientID || (user as any).userID;
+        //const userId =
+        //user.utilizatorID || (user as any).clientID || (user as any).userID;
+        const userId = (user as any).clientID || user.utilizatorID;
         if (userId) {
           const data = await rentalService.getMyHistory(userId);
           setIstoric(data);

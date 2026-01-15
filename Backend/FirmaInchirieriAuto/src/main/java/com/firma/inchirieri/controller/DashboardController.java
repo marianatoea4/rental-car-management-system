@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestController // Raspunde cu JSON
+@RestController // raspunde cu JSON
 @RequestMapping("/api/dashboard")
 @CrossOrigin(origins = "http://localhost:5173")
 public class DashboardController {
@@ -47,7 +47,7 @@ public class DashboardController {
     @GetMapping("/manager/neutilizate")
     public ResponseEntity<?> getMasiniNeutilizate(
             @RequestParam int luni,
-            @RequestHeader("Rol") String rol) { // Sau cum iei tu rolul (din token sau header)
+            @RequestHeader("Rol") String rol) {
         return ResponseEntity.ok(dashboardService.getMasiniNeutilizate(luni, rol));
     }
 }

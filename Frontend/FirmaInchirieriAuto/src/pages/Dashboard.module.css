@@ -19,7 +19,6 @@
   margin-top: 5px;
 }
 
-/* Grid pentru cardurile de sus */
 .statsGrid {
   display: flex;
   gap: 20px;
@@ -27,7 +26,6 @@
   flex-wrap: wrap;
 }
 
-/* Grid pentru sectiunile de jos (Topuri) */
 .contentGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -49,7 +47,6 @@
   margin-bottom: 20px;
 }
 
-/* Stil pentru listele din topuri */
 .listItem {
   display: flex;
   justify-content: space-between;
@@ -108,7 +105,6 @@
   background-color: #fafbfc;
 }
 
-/* Stiluri pentru badge-uri sau text colorat */
 .textDanger {
   color: #e74c3c;
   font-weight: bold;
@@ -119,17 +115,14 @@
   font-weight: bold;
 }
 
-/* Ajustare pentru Header ca sa includa salutul */
-
 .statsGrid {
   display: flex;
   gap: 20px;
   margin-bottom: 40px;
   flex-wrap: wrap;
-  justify-content: center; /* Centrat pentru client */
+  justify-content: center;
 }
 
-/* HERO SECTION - Cautarea */
 .searchCard {
   background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
   padding: 40px;
@@ -148,7 +141,6 @@
   font-weight: 700;
 }
 
-/* Stiluri input range mai frumoase */
 .rangeContainer {
   margin-bottom: 30px;
   padding: 0 20px;
@@ -160,7 +152,7 @@
   border-radius: 5px;
   background: #d3d3d3;
   outline: none;
-  accent-color: #3498db; /* Culoarea cursorului */
+  accent-color: #3498db;
   transition: opacity 0.2s;
 }
 
@@ -182,7 +174,7 @@
   background-color: #3498db;
   padding: 12px 50px;
   border: none;
-  border-radius: 30px; /* Buton rotund modern */
+  border-radius: 30px;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
@@ -192,7 +184,6 @@
   background-color: #2980b9;
 }
 
-/* REZULTATE - Grid Carduri Masini */
 .resultsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -250,7 +241,7 @@
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
-  margin-top: auto; /* Impinge butonul jos */
+  margin-top: auto;
   transition: background 0.2s;
 }
 

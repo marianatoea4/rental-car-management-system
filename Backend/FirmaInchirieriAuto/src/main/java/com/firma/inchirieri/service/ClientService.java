@@ -134,11 +134,58 @@ public class ClientService {
         }
 
         // 2. validare CNP (doar cifre, lungime 13)
+        /*
         if (c.getCnp() ==  null || c.getCnp().equals("")) {
             throw new IllegalArgumentException("CNP-ul este obligatoriu!");
         }
         if (!Pattern.matches("^[0-9]{13}$", c.getCnp())) {
             throw new IllegalArgumentException("CNP-ul trebuie să aibă exact 13 cifre!");
+        } */
+
+        if (c.getCnp() == null || !Pattern.matches("^[0-9]{13}$", c.getCnp())) {
+            throw new IllegalArgumentException("CNP-ul este obligatoriu și trebuie să aibă exact 13 cifre!");
+        }
+
+        char primaCifraChar = c.getCnp().charAt(0);
+        int primaCifra = Character.getNumericValue(primaCifraChar);
+
+
+
+        int anCNP2Cifre = Integer.parseInt(c.getCnp().substring(1, 3));
+        int lunaCNP = Integer.parseInt(c.getCnp().substring(3, 5));
+        int ziCNP = Integer.parseInt(c.getCnp().substring(5, 7));
+
+
+        int secol = (primaCifra == 1 || primaCifra == 2) ? 1900 : 2000;
+        int anCNPComplet = secol + anCNP2Cifre;
+
+
+        if (anCNPComplet != c.getDataNasterii().getYear() ||
+                lunaCNP != c.getDataNasterii().getMonthValue() ||
+                ziCNP != c.getDataNasterii().getDayOfMonth()) {
+
+            throw new IllegalArgumentException(
+                    String.format("Data nașterii selectată (%s) nu corespunde cu data din CNP (An:%d, Luna:%d, Zi:%d)!",
+                            c.getDataNasterii(), anCNPComplet, lunaCNP, ziCNP)
+            );
+        }
+
+
+
+        String cheieControl = "279146358279";
+        int suma = 0;
+        for (int i = 0; i < 12; i++) {
+            int cifraCNP = Character.getNumericValue(c.getCnp().charAt(i));
+            int cifraCheie = Character.getNumericValue(cheieControl.charAt(i));
+            suma += cifraCNP * cifraCheie;
+        }
+
+        int rest = suma % 11;
+        int cifraControlCalculata = (rest == 10) ? 1 : rest;
+        int cifraControlReala = Character.getNumericValue(c.getCnp().charAt(12));
+
+        if (cifraControlCalculata != cifraControlReala) {
+            throw new IllegalArgumentException("CNP invalid! Cifra de control este greșită.");
         }
         // 3. validare varsta
         if (c.getDataNasterii() == null) {

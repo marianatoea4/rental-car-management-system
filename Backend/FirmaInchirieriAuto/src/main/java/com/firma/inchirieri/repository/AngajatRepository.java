@@ -48,8 +48,20 @@ public interface AngajatRepository extends JpaRepository<Angajat, Integer> {
                       @Param("sector") String sector, @Param("tara") String tara,
                       @Param("salariu") BigDecimal salariu);
 
+    /*
     @Modifying
     @Transactional
     @Query(value = "DELETE FROM Angajati WHERE AngajatID = :id", nativeQuery = true)
+    void deleteNative(@Param("id") int id); */
+    @Modifying
+    @Transactional
+    @Query(value = """
+
+        UPDATE Inchirieri SET AngajatID = NULL WHERE AngajatID = :id;
+       
+        UPDATE Utilizatori SET AngajatID = NULL WHERE AngajatID = :id;
+        
+        DELETE FROM Angajati WHERE AngajatID = :id;
+    """, nativeQuery = true)
     void deleteNative(@Param("id") int id);
 }

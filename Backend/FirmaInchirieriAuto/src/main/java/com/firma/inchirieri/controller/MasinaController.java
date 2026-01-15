@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController // Raspunde cu JSON
-@RequestMapping("/api/masini") // Ruta de baza
+@RestController // raspunde cu JSON
+@RequestMapping("/api/masini") // ruta de baza
 @CrossOrigin(origins = "http://localhost:5173")
 public class MasinaController {
 

@@ -4,6 +4,7 @@ import type { Client } from "../types/Client";
 import styles from "./Clienti.module.css";
 import { clientService } from "../services/clientService";
 import { ClientModal } from "../components/ClientModal";
+import { ConfirmModal } from "../components/ConfirmModal";
 
 export default function Clienti() {
   const user = getLoggedUser();
@@ -16,6 +17,9 @@ export default function Clienti() {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [clientDeSters, setClientDeSters] = useState<Client | null>(null);
 
   const renderSafe = (val: string | number | null | undefined) => {
     if (val === null || val === undefined || val === "") return "-";
@@ -52,6 +56,7 @@ export default function Clienti() {
     setExpandedId(expandedId === id ? null : id);
   };
 
+  /*
   const handleDelete = async (id: number) => {
     if (window.confirm("Ești sigur că vrei să ștergi acest client?")) {
       try {
@@ -60,6 +65,25 @@ export default function Clienti() {
       } catch (e: any) {
         alert("Eroare: " + e.message);
       }
+    }
+  }; */
+
+  const handleDeleteClick = (client: Client) => {
+    setClientDeSters(client);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!clientDeSters) return;
+
+    try {
+      await clientService.deleteClient(clientDeSters.clientID);
+      fetchData();
+    } catch (error: any) {
+      alert("Eroare la ștergere: " + error.message);
+    } finally {
+      setIsDeleteModalOpen(false);
+      setClientDeSters(null);
     }
   };
 
@@ -176,7 +200,7 @@ export default function Clienti() {
 
                   <button
                     className={styles.deleteBtn}
-                    onClick={() => handleDelete(client.clientID)}
+                    onClick={() => handleDeleteClick(client)}
                   >
                     Șterge client
                   </button>
@@ -193,6 +217,14 @@ export default function Clienti() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleAdd}
+      />
+
+      <ConfirmModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        title="Ștergere client"
+        message={`Ești sigur că vrei să ștergi clientul ${clientDeSters?.nume} ${clientDeSters?.prenume}? Datele nu vor putea fi recuperate.`}
       />
     </div>
   );

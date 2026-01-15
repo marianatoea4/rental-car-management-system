@@ -3,6 +3,7 @@ import { getLoggedUser } from "../services/authService";
 import type { InchiriereDTO } from "../types/Inchiriere";
 import styles from "./Inchirieri.module.css";
 import { rentalService } from "../services/rentalService";
+import { ConfirmModal } from "../components/ConfirmModal";
 
 export default function Inchirieri() {
   const user = getLoggedUser();
@@ -12,6 +13,11 @@ export default function Inchirieri() {
   const [inchirieri, setInchirieri] = useState<InchiriereDTO[]>([]);
   const [statusFilter, setStatusFilter] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const [isFinalizeModalOpen, setIsFinalizeModalOpen] = useState(false);
+  const [inchiriereDeFinalizat, setInchiriereDeFinalizat] = useState<
+    number | null
+  >(null);
 
   const formatDate = (dateString: string) => {
     if (!dateString) return "-";
@@ -40,6 +46,7 @@ export default function Inchirieri() {
     if (hasAccess) fetchData();
   }, [statusFilter]);
 
+  /*
   const handleFinalize = async (id: number) => {
     if (window.confirm("Confirmi că mașina a fost returnată și verificată?")) {
       try {
@@ -48,6 +55,24 @@ export default function Inchirieri() {
       } catch (err) {
         alert("Eroare la finalizare!");
       }
+    }
+  }; */
+  const handleFinalizeClick = (id: number) => {
+    setInchiriereDeFinalizat(id);
+    setIsFinalizeModalOpen(true);
+  };
+
+  const handleConfirmFinalize = async () => {
+    if (!inchiriereDeFinalizat) return;
+
+    try {
+      await rentalService.finalizeaza(inchiriereDeFinalizat);
+      fetchData(); // Reîmprospătăm lista
+    } catch (err) {
+      alert("Eroare la finalizare!");
+    } finally {
+      setIsFinalizeModalOpen(false);
+      setInchiriereDeFinalizat(null);
     }
   };
 
@@ -87,6 +112,7 @@ export default function Inchirieri() {
                 <th>ID</th>
                 <th>Mașină</th>
                 <th>Client</th>
+                <th>Angajat</th>
                 <th>Perioadă</th>
                 <th>Preț total</th>
                 <th>Status</th>
@@ -108,6 +134,18 @@ export default function Inchirieri() {
                   </td>
                   <td>
                     {i.numeClient} {i.prenumeClient}
+                  </td>
+
+                  <td>
+                    {i.numeAngajat ? (
+                      <span style={{ fontWeight: 500, color: "#2c3e50" }}>
+                        {i.numeAngajat}
+                      </span>
+                    ) : (
+                      <span style={{ color: "#bdc3c7", fontStyle: "italic" }}>
+                        -
+                      </span>
+                    )}
                   </td>
                   <td>
                     <div style={{ fontSize: "0.9rem" }}>
@@ -132,7 +170,7 @@ export default function Inchirieri() {
                     {i.status === "Activ" && (
                       <button
                         className={styles.btnAction}
-                        onClick={() => handleFinalize(i.inchiriereID)}
+                        onClick={() => handleFinalizeClick(i.inchiriereID)}
                       >
                         Finalizează
                       </button>
@@ -143,7 +181,7 @@ export default function Inchirieri() {
               {inchirieri.length === 0 && (
                 <tr>
                   <td
-                    colSpan={7}
+                    colSpan={8}
                     style={{
                       textAlign: "center",
                       padding: 30,
@@ -158,6 +196,14 @@ export default function Inchirieri() {
           </table>
         </div>
       )}
+      <ConfirmModal
+        isOpen={isFinalizeModalOpen}
+        onClose={() => setIsFinalizeModalOpen(false)}
+        onConfirm={handleConfirmFinalize}
+        title="Finalizare închiriere"
+        message="Confirmi că mașina a fost returnată și verificată? Această acțiune va marca închirierea ca finalizată în sistem."
+        confirmText="Da, finalizează"
+      />
     </div>
   );
 }

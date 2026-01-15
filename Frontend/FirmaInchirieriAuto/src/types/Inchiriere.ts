@@ -8,6 +8,6 @@ export interface InchiriereDTO {
   dataInceput: string;
   dataFinal: string;
   pretTotal: number;
-  status: string; // 'Activ' sau 'Finalizat'
+  status: string;
   numeAngajat?: string;
 }

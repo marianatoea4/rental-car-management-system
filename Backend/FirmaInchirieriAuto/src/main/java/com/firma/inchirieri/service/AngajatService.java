@@ -68,104 +68,16 @@ public class AngajatService {
     }
 
     private void valideazaDateAngajat(Angajat a) {
-        /*
-        // 1. validare nume si prenume (doar litere si spatii, fara cifre)
-        if (a.getNume() == null || a.getNume().equals("")) {
-            throw new IllegalArgumentException("Numele este obligatoriu!");
-        }
-        if (!Pattern.matches("^[a-zA-Z\\s]+$", a.getNume())) {
-            throw new IllegalArgumentException("Numele poate conține doar litere!");
-        }
-        if (a.getPrenume() == null || a.getPrenume().equals("")) {
-            throw new IllegalArgumentException("Prenumele este obligatoriu!");
-        }
-        if (!Pattern.matches("^[a-zA-Z\\s]+$", a.getPrenume())) {
-            throw new IllegalArgumentException("Prenumele poate conține doar litere!");
-        }
-
-        // 2. validare CNP (13 cifre exact)
-        if (a.getCnp() == null || a.getCnp().equals("")) {
-            throw new IllegalArgumentException("CNP-ul este obligatoriu!");
-        }
-        if (!Pattern.matches("^[0-9]{13}$", a.getCnp())) {
-            throw new IllegalArgumentException("CNP-ul trebuie să aibă exact 13 cifre și doar cifre!");
-        }
-
-        // 3. validare varsta (minim 18 ani)
-        if (a.getDataNasterii() == null) {
-            throw new IllegalArgumentException("Data nașterii este obligatorie!");
-        }
-        if (Period.between(a.getDataNasterii(), LocalDate.now()).getYears() < 18) {
-            throw new IllegalArgumentException("Angajatul trebuie să fie major (minim 18 ani)!");
-        }
-
-        // 4. validare salariu (pozitiv)
-        if (a.getSalariu() == null) {
-            throw new IllegalArgumentException("Salariul este obligatoriu!");
-        }
-        if (a.getSalariu().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Salariul trebuie să fie o valoare pozitivă!");
-        }
-
-        // 5. validare telefon
-        if (a.getNumarTelefon() == null || a.getNumarTelefon().equals("")) {
-            throw new IllegalArgumentException("Numărul de telefon este obligatoriu!");
-        }
-        if (a.getNumarTelefon() == null || !Pattern.matches("^[0-9]{10}$", a.getNumarTelefon())) {
-            throw new IllegalArgumentException("Numărul de telefon trebuie să aibă 10 cifre și doar cifre!");
-        }
-
-        // 6. validare data angajarii (nu poate fi in viitor si nici inainte de nastere + 18 ani)
-        if (a.getDataAngajarii().isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Data angajării nu poate fi în viitor!");
-        }
-        if (a.getDataAngajarii().isBefore(a.getDataNasterii().plusYears(18))) {
-            throw new IllegalArgumentException("Data angajării este invalidă raportat la vârsta angajatului!");
-        }
-
-        if (a.getDataNasterii() == null) {
-            throw new IllegalArgumentException("Data nașterii este obligatorie!");
-        }
-
-        if (a.getDataAngajarii() == null) {
-            throw new IllegalArgumentException("Data angajării este obligatorie!");
-        }
-        // 7. validare sex
-        if (a.getSex() == null || (!a.getSex().equals("M") && !a.getSex().equals("F"))) {
-            throw new IllegalArgumentException("Sexul trebuie să fie 'M' sau 'F'.");
-        }
-
-        // 8. validare email
-        if (a.getEmail() == null || a.getEmail().equals("")) {
-            throw new IllegalArgumentException("Email-ul este obligatoriu!");
-        }
-
-        if (!a.getEmail().contains("@")) {
-            throw new IllegalArgumentException("Adresa de email trebuie să conțină caracterul @!");
-        }
-        if (!a.getEmail().endsWith("@firma.ro")) {
-            throw new IllegalArgumentException("Adresa de email trebuie să se termine cu @firma.ro!");
-        }
-
-        if (a.getEmail().equals("@.ro")) {
-            throw new IllegalArgumentException("Adresa de email nu poate fi de forma @.ro!");
-        }
-        if (!a.getEmail().matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.ro$")) {
-            throw new IllegalArgumentException("Adresa de email trebuie să fie de forma string@string.ro!");
-        }
-        if (!a.getEmail().matches("^[A-Za-z].*")) {
-            throw new IllegalArgumentException("Adresa de email trebuie să înceapa cu o litera!");
-        } */
         // 1. Validare nume si prenume
         if (a.getNume() == null || a.getNume().trim().length() < 2) {
-            throw new IllegalArgumentException("Numele trebuie să aibă minim 2 caractere!");
+            throw new IllegalArgumentException("Numele este obligatoriu și trebuie să aibă minim 2 caractere!");
         }
         if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getNume())) {
             throw new IllegalArgumentException("Numele poate conține doar litere, spații sau cratimă!");
         }
 
         if (a.getPrenume() == null || a.getPrenume().trim().length() < 2) {
-            throw new IllegalArgumentException("Prenumele trebuie sa aiba minim 2 caractere!");
+            throw new IllegalArgumentException("Prenumele este obligatoriu și trebuie sa aiba minim 2 caractere!");
         }
         if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getPrenume())) {
             throw new IllegalArgumentException("Prenumele poate conține doar litere, spații sau cratimă!");
@@ -192,8 +104,9 @@ public class AngajatService {
         }
 
         // 4. Validare CNP (format + consistenta cu sex si data nasterii)
+        /*
         if (a.getCnp() == null || !Pattern.matches("^[0-9]{13}$", a.getCnp())) {
-            throw new IllegalArgumentException("CNP-ul trebuie să aibă exact 13 cifre!");
+            throw new IllegalArgumentException("CNP-ul este obligatoriu și trebuie să aibă exact 13 cifre!");
         }
         char primaCifra = a.getCnp().charAt(0);
         if (a.getSex().equals("M") && (primaCifra != '1' && primaCifra != '5')) {
@@ -201,6 +114,58 @@ public class AngajatService {
         }
         if (a.getSex().equals("F") && (primaCifra != '2' && primaCifra != '6')) {
             throw new IllegalArgumentException("Pentru sexul Feminin, CNP-ul trebuie să înceapă cu 2 sau 6!");
+        } */
+
+        if (a.getCnp() == null || !Pattern.matches("^[0-9]{13}$", a.getCnp())) {
+            throw new IllegalArgumentException("CNP-ul este obligatoriu și trebuie să aibă exact 13 cifre!");
+        }
+
+        char primaCifraChar = a.getCnp().charAt(0);
+        int primaCifra = Character.getNumericValue(primaCifraChar);
+
+        if (a.getSex().equals("M") && (primaCifra != 1 && primaCifra != 5)) {
+            throw new IllegalArgumentException("CNP necorelat cu Sexul! (M trebuie să înceapă cu 1 sau 5)");
+        }
+        if (a.getSex().equals("F") && (primaCifra != 2 && primaCifra != 6)) {
+            throw new IllegalArgumentException("CNP necorelat cu Sexul! (F trebuie să înceapă cu 2 sau 6)");
+        }
+
+
+        int anCNP2Cifre = Integer.parseInt(a.getCnp().substring(1, 3));
+        int lunaCNP = Integer.parseInt(a.getCnp().substring(3, 5));
+        int ziCNP = Integer.parseInt(a.getCnp().substring(5, 7));
+
+
+        int secol = (primaCifra == 1 || primaCifra == 2) ? 1900 : 2000;
+        int anCNPComplet = secol + anCNP2Cifre;
+
+
+        if (anCNPComplet != a.getDataNasterii().getYear() ||
+                lunaCNP != a.getDataNasterii().getMonthValue() ||
+                ziCNP != a.getDataNasterii().getDayOfMonth()) {
+
+            throw new IllegalArgumentException(
+                    String.format("Data nașterii selectată (%s) nu corespunde cu data din CNP (An:%d, Luna:%d, Zi:%d)!",
+                            a.getDataNasterii(), anCNPComplet, lunaCNP, ziCNP)
+            );
+        }
+
+
+
+        String cheieControl = "279146358279";
+        int suma = 0;
+        for (int i = 0; i < 12; i++) {
+            int cifraCNP = Character.getNumericValue(a.getCnp().charAt(i));
+            int cifraCheie = Character.getNumericValue(cheieControl.charAt(i));
+            suma += cifraCNP * cifraCheie;
+        }
+
+        int rest = suma % 11;
+        int cifraControlCalculata = (rest == 10) ? 1 : rest;
+        int cifraControlReala = Character.getNumericValue(a.getCnp().charAt(12));
+
+        if (cifraControlCalculata != cifraControlReala) {
+            throw new IllegalArgumentException("CNP invalid! Cifra de control este greșită.");
         }
 
         // 5. Validare data angajarii
@@ -229,12 +194,11 @@ public class AngajatService {
         }
 
         // 7. Validare telefon
-        if (!Pattern.matches("^07[0-9]{8}$", a.getNumarTelefon())) {
-            throw new IllegalArgumentException("Numărul de telefon trebuie să înceapă cu '07' și să aibă 10 cifre!");
-        }
-
         if (a.getNumarTelefon() == null) {
             throw new IllegalArgumentException("Numărul de telefon este obligatoriu!");
+        }
+        if (!Pattern.matches("^07[0-9]{8}$", a.getNumarTelefon())) {
+            throw new IllegalArgumentException("Numărul de telefon trebuie să înceapă cu '07' și să aibă 10 cifre!");
         }
 
 
@@ -255,30 +219,45 @@ public class AngajatService {
             throw new IllegalArgumentException("Email-ul trebuie să înceapă cu o literă!");
         }
 
-        if (!Pattern.matches("^[a-zA-Z0-9ăâîșțĂÂÎȘȚ\\s\\.,-]+$", a.getStrada())) {
-            throw new IllegalArgumentException("Numele străzii conține caractere invalide!");
+        // 1. Strada
+        if (a.getStrada() != null && !a.getStrada().trim().isEmpty()) {
+            if (!Pattern.matches("^[a-zA-Z0-9ăâîșțĂÂÎȘȚ\\s\\.,-]+$", a.getStrada())) {
+                throw new IllegalArgumentException("Numele străzii conține caractere invalide!");
+            }
         }
 
-        if (!Pattern.matches("^[a-zA-Z0-9\\s-]+$", a.getNumar())) {
-            throw new IllegalArgumentException("Numărul străzii conține caractere invalide!");
+        // 2. Numar
+        if (a.getNumar() != null && !a.getNumar().trim().isEmpty()) {
+            if (!Pattern.matches("^[a-zA-Z0-9\\s-]+$", a.getNumar())) {
+                throw new IllegalArgumentException("Numărul străzii conține caractere invalide!");
+            }
         }
 
-        if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getOras())) {
-            throw new IllegalArgumentException("Numele orașului nu poate conține cifre sau simboluri!");
+        // 3. Oras
+        if (a.getOras() != null && !a.getOras().trim().isEmpty()) {
+            if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getOras())) {
+                throw new IllegalArgumentException("Numele orașului nu poate conține cifre sau simboluri!");
+            }
         }
 
-
-        if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getJudet())) {
-            throw new IllegalArgumentException("Numele județului nu poate conține cifre sau simboluri!");
+        // 4. Judet
+        if (a.getJudet() != null && !a.getJudet().trim().isEmpty()) {
+            if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getJudet())) {
+                throw new IllegalArgumentException("Numele județului nu poate conține cifre sau simboluri!");
+            }
         }
 
-        if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getTara())) {
-            throw new IllegalArgumentException("Numele țării conține caractere invalide!");
+        // 5. Tara
+        if (a.getTara() != null && !a.getTara().trim().isEmpty()) {
+            if (!Pattern.matches("^[a-zA-ZăâîșțĂÂÎȘȚ\\s-]+$", a.getTara())) {
+                throw new IllegalArgumentException("Numele țării conține caractere invalide!");
+            }
         }
 
+        // 6. Sector
         if (a.getSector() != null && !a.getSector().isEmpty()) {
             if (!Pattern.matches("^[1-6]$", a.getSector())) {
-                throw new IllegalArgumentException("Sectorul trebuie să fie o cifră de la 1 la 6 (sau gol pentru provincie)!");
+                throw new IllegalArgumentException("Sectorul trebuie să fie o cifră de la 1 la 6!");
             }
         }
     }

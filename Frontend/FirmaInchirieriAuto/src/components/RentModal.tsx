@@ -169,7 +169,7 @@ export const RentModal: React.FC<Props> = ({
             <button
               type="submit"
               className={styles.saveBtn}
-              style={{ backgroundColor: "#27ae60" }} // Verde pentru confirmare
+              style={{ backgroundColor: "#27ae60" }}
               disabled={!!eroare}
             >
               Confirmă rezervarea

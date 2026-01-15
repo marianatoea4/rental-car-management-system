@@ -10,6 +10,7 @@ interface Props {
   onClose: () => void;
   onSave: (masina: Partial<Masina>) => Promise<void>;
   masinaDeEditat?: Masina | null;
+  errorMessage: string | null;
 }
 
 export const MasinaModal: React.FC<Props> = ({
@@ -17,6 +18,7 @@ export const MasinaModal: React.FC<Props> = ({
   onClose,
   onSave,
   masinaDeEditat,
+  errorMessage,
 }) => {
   const [formData, setFormData] = useState<Partial<Masina>>({
     marca: "",
@@ -29,7 +31,6 @@ export const MasinaModal: React.FC<Props> = ({
 
   const [categorii, setCategorii] = useState<Categorie[]>([]);
   const [isCatModalOpen, setIsCatModalOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const fetchCategories = async () => {
     const data = await categoryService.getAllCategories();
@@ -57,7 +58,6 @@ export const MasinaModal: React.FC<Props> = ({
           categorieID: 1,
         });
       }
-      setError(null);
     }
   }, [masinaDeEditat, isOpen]);
 
@@ -65,12 +65,7 @@ export const MasinaModal: React.FC<Props> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      await onSave(formData);
-      onClose();
-    } catch (err: any) {
-      setError(err.message);
-    }
+    await onSave(formData);
   };
 
   const handleChange = (
@@ -94,10 +89,8 @@ export const MasinaModal: React.FC<Props> = ({
             {masinaDeEditat ? "Editare mașină" : "Adăugare mașină nouă"}
           </h2>
 
-          {error && (
-            <div className={styles.error}>
-              <strong>Eroare:</strong> {error}
-            </div>
+          {errorMessage && (
+            <div className={styles.errorBox}>{errorMessage}</div>
           )}
 
           <form onSubmit={handleSubmit}>
@@ -142,7 +135,6 @@ export const MasinaModal: React.FC<Props> = ({
                   className={styles.input}
                   value={formData.pretZi}
                   onChange={handleChange}
-                  //min="1"
                   step="1"
                 />
               </div>

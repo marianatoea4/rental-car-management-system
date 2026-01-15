@@ -47,9 +47,23 @@ public interface ClientRepository extends JpaRepository<Client, Integer> {
                       @Param("oras") String oras, @Param("judet") String judet,
                       @Param("sector") String sector, @Param("tara") String tara);
 
+    /*
     @Modifying
     @Transactional
     @Query(value = "DELETE FROM Clienti WHERE ClientID = :id", nativeQuery = true)
+    void deleteNative(@Param("id") int id); */
+    @Modifying
+    @Transactional
+    @Query(value = """
+        
+        DELETE FROM Plati WHERE InchiriereID IN (SELECT InchiriereID FROM Inchirieri WHERE ClientID = :id);
+      
+        DELETE FROM Inchirieri WHERE ClientID = :id;
+       
+        UPDATE Utilizatori SET ClientID = NULL WHERE ClientID = :id;
+     
+        DELETE FROM Clienti WHERE ClientID = :id;
+    """, nativeQuery = true)
     void deleteNative(@Param("id") int id);
 
     @Modifying

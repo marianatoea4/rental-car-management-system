@@ -123,12 +123,33 @@
   background-color: #7f8c8d;
 }
 
-.error {
-  background-color: #fadbd8;
+.errorBox {
+  background-color: #f8d7da;
   color: #c0392b;
-  padding: 10px;
+  border: 1px solid #f5c6cb;
+  padding: 12px;
   border-radius: 6px;
-  margin-bottom: 15px;
-  border: 1px solid #e74c3c;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
   font-size: 0.9rem;
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }

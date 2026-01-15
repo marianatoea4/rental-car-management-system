@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getLoggedUser } from "../services/authService";
-import styles from "./Inchirieri.module.css"; // Refolosim stilul
+import styles from "./Inchirieri.module.css";
 
 const API_URL = "http://localhost:8080/api/plati";
 
@@ -39,12 +39,12 @@ export default function Plati() {
   };
 
   if (user?.rol !== "MANAGER")
-    return <div style={{ padding: 40 }}>Acces Interzis</div>;
+    return <div style={{ padding: 100 }}>Acces Interzis</div>;
 
   return (
     <div className={styles.container}>
       <h1 className={styles.title} style={{ marginBottom: 30 }}>
-        Registru încasări 💸
+        Registru încasări
       </h1>
 
       {loading ? (

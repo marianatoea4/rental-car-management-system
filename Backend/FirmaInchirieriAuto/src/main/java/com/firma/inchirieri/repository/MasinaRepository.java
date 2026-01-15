@@ -91,13 +91,31 @@ public interface MasinaRepository extends JpaRepository<Masina, Integer> {
                             @Param("nrInmatriculare") String nrInmatriculare,
                             @Param("pret") BigDecimal pret);
 
+    /*
     @Modifying
     @Transactional
     @Query(value = "DELETE FROM Masini WHERE MasinaID = :id", nativeQuery = true)
+    void deleteMasinaNative(@Param("id") int id); */
+    @Modifying
+    @Transactional
+    @Query(value = """
+        
+        DELETE FROM Plati 
+        WHERE InchiriereID IN (SELECT InchiriereID FROM Inchirieri WHERE MasinaID = :id);
+
+        
+        DELETE FROM Inchirieri WHERE MasinaID = :id;
+
+        
+        DELETE FROM Asigurari WHERE MasinaID = :id;
+
+        
+        DELETE FROM Masini WHERE MasinaID = :id;
+    """, nativeQuery = true)
     void deleteMasinaNative(@Param("id") int id);
 
-    // INTEROGARE COMPLEXA (JOIN + DATE filtering)
-    // Gaseste masinile care au asigurarea expirata sau expira in urmatoarele 30 de zile
+    // interogare complexa
+    // gaseste masinile care au asigurarea expirata sau expira in urmatoarele 30 de zile
     @Query(value = """
         SELECT m.Marca, m.Model, m.NumarInmatriculare, a.DataSfarsit as ExpirareAsigurare, a.Companie
         FROM Masini m
@@ -108,8 +126,7 @@ public interface MasinaRepository extends JpaRepository<Masina, Integer> {
     List<Object[]> findMasiniCuAsigurareExpirata();
 
 
-    // RECOMANDARE INTELIGENTA
-    // Cauta masini sub un anumit pret, dintr-o categorie optionala, care NU sunt inchiriate acum
+    // cauta masini sub un anumit pret, dintr-o categorie optionala, care nu sunt inchiriate acum
     @Query(value = """
         SELECT * FROM Masini m
         WHERE m.PretZi <= :bugetMax
@@ -122,7 +139,7 @@ public interface MasinaRepository extends JpaRepository<Masina, Integer> {
     List<Masina> findMasiniRecomandate(@Param("bugetMax") double bugetMax,
                                        @Param("categorieId") Integer categorieId);
 
-    // Numara masinile care NU sunt in inchirieri active
+    // numara masinile care nu sunt in inchirieri active
     @Query(value = """
         SELECT COUNT(*) FROM Masini m 
         WHERE m.MasinaID NOT IN (SELECT MasinaID FROM Inchirieri WHERE Status = 'Activ')

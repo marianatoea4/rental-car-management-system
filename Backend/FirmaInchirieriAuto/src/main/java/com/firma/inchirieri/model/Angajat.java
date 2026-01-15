@@ -1,5 +1,5 @@
 /** Clasa care defineste entitatea Angajat (Model).
- * Mapeaza tabela 'Angajati' din baza de date SQL Server.
+ * Mapeaza tabela 'Angajati' din baza de date.
  * Fiecare instanta a acestei clase reprezinta un rand in tabel.
  *
  * @author Toea Mariana

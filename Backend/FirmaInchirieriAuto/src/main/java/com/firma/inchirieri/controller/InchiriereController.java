@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController // Raspunde cu JSON
+@RestController // raspunde cu JSON
 @RequestMapping("/api/inchirieri") // ruta de baza
 @CrossOrigin(origins = "http://localhost:5173")
 public class InchiriereController {

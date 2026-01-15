@@ -15,7 +15,6 @@ export default function AgentDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // 1. Verificare securitate si setare nume
     if (!user || (user.rol !== "AGENT" && user.rol !== "MANAGER")) {
       navigate("/");
       return;
@@ -23,7 +22,6 @@ export default function AgentDashboard() {
     setNume(user.nume);
     setPrenume(user.prenume);
 
-    // 2. Incarcare date
     fetchStats();
   }, []);
 
@@ -53,7 +51,6 @@ export default function AgentDashboard() {
 
   return (
     <div className={styles.dashboardContainer}>
-      {/* HEADER CU SALUT (Exact ca la Manager) */}
       <div className={styles.header}>
         <h2 className={styles.greeting}>
           Salutare, {nume} {prenume} 👋
@@ -74,7 +71,7 @@ export default function AgentDashboard() {
         />
       </div>
 
-      {/* SECTIUNEA DE ALERTE (Tabel Stilizat) */}
+      {/* SECTIUNEA DE ALERTE */}
       <div className={styles.section} style={{ marginTop: 30 }}>
         <h3
           className={styles.sectionTitle}
@@ -85,7 +82,7 @@ export default function AgentDashboard() {
             gap: "10px",
           }}
         >
-          ⚠️ Asigurări expirate sau scadente (30 zile)
+          Asigurări expirate sau scadente (30 zile)
         </h3>
 
         {stats.alerteAsigurari.length === 0 ? (
@@ -93,7 +90,7 @@ export default function AgentDashboard() {
             className={styles.textSuccess}
             style={{ textAlign: "center", padding: 20 }}
           >
-            Toate mașinile au actele în regulă! ✅
+            Toate mașinile au actele în regulă!
           </p>
         ) : (
           <div className={styles.tableContainer}>
@@ -127,7 +124,7 @@ export default function AgentDashboard() {
                       </span>
                     </td>
                     <td>
-                      {/* item[4] este Compania. Daca e null, punem liniuta */}
+                      {/* item[4] este Compania. Daca e null, pun liniuta */}
                       {item[4] || "-"}
                     </td>
                     <td className={styles.textDanger}>{formatDate(item[3])}</td>

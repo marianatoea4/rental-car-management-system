@@ -111,7 +111,7 @@ public class MasinaService {
         if (m.getAnFabricatie() < 2005) {
             throw new IllegalArgumentException("Nu acceptăm mașini mai vechi de 2005!");
         }
-        if (m.getAnFabricatie() > anCurent + 1) {
+        if (m.getAnFabricatie() > anCurent) {
             throw new IllegalArgumentException("Anul fabricației nu poate fi în viitor.");
         }
 

@@ -7,11 +7,10 @@ import styles from "./Profil.module.css";
 export default function Profil() {
   const user = getLoggedUser();
 
-  const userId =
-    user?.utilizatorID || (user as any)?.clientID || (user as any)?.userID;
+  const userId = (user as any)?.clientID;
 
   const [formData, setFormData] = useState<Partial<Client>>({});
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -25,6 +24,7 @@ export default function Profil() {
 
   const loadProfile = async () => {
     try {
+      setLoading(true);
       const data = await clientService.getMyProfile(userId);
       setFormData(data);
     } catch (e) {
@@ -58,6 +58,9 @@ export default function Profil() {
     return <div className={styles.container}>Trebuie să te autentifici.</div>;
   if (loading)
     return <div className={styles.container}>Se încarcă profilul...</div>;
+
+  if (!userId)
+    return <div className={styles.container}>Profilul nu este disponibil.</div>;
 
   return (
     <div className={styles.container}>

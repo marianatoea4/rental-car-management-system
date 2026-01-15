@@ -15,15 +15,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController // Indica faptul ca aceasta clasa raspunde cu date JSON
-@RequestMapping("/api/clienti") // Ruta de baza
+@RestController // indica faptul ca aceasta clasa raspunde cu date JSON
+@RequestMapping("/api/clienti") // ruta de baza
 @CrossOrigin(origins = "http://localhost:5173")
 public class ClientController {
 
     @Autowired
     private ClientService clientService;
 
-    // GET: Returneaza lista cu toti clientii cu optiuni de sortare
+    // GET: returneaza lista cu toti clientii cu optiuni de sortare
     @GetMapping
     public List<Client> getAll(@RequestParam(required = false) String search, @RequestParam(required = false) String sort) {
         return clientService.getClienti(search, sort);

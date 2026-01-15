@@ -28,9 +28,9 @@ public class AuthController {
     @Autowired
     private AuthService authService;
 
-    // Endpoint pentru autentificare (login)
+    // endpoint pentru autentificare (login)
     // POST: /api/login
-    // Verific emailul si parola, apoi caut detaliile utilizatorului (Nume, Prenume) in tabelele asociate
+    // verific emailul si parola, apoi caut detaliile utilizatorului (Nume, Prenume) in tabelele asociate
     @PostMapping
     public ResponseEntity<?> login(@RequestBody User user) {
         if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
@@ -41,16 +41,16 @@ public class AuthController {
             return ResponseEntity.badRequest().body("Parola este obligatorie!");
         }
 
-        // Verific daca userul exista in tabela Utilizatori
+        // verific daca userul exista in tabela Utilizatori
         User foundUser = authRepository.findByEmailAndPassword(user.getEmail(), user.getParola());
 
-        // Daca nu este gasit, afisez un mesaj de eroare
+        // daca nu este gasit, afisez un mesaj de eroare
         if (foundUser == null) {
             return ResponseEntity.status(401).body("Email sau parolă incorectă!");
         }
 
-        // Daca login-ul este corect, aflu numele si prenumele real pe care il afisez in Dashboard pentru afisare mesaj de bun-venit
-        // Deoarece tabela Utilizatori are doar email, parola etc. si nu numele si prenumele si alte date relevante aferente, in functie de rol caut in tabelul Angajati sau Clienti
+        // daca login-ul este corect, aflu numele si prenumele real pe care il afisez in Dashboard pentru afisare mesaj de bun-venit
+        // deoarece tabela Utilizatori are doar email, parola etc. si nu numele si prenumele si alte date relevante aferente, in functie de rol caut in tabelul Angajati sau Clienti
         String nume = "";
         String prenume = "";
 
@@ -85,7 +85,7 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    // Endpoint pentru inregistrare cont nou (Signup)
+    // endpoint pentru inregistrare cont nou (Signup)
     // POST: api/login/signup
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@RequestBody SignupRequest request) {
@@ -93,10 +93,10 @@ public class AuthController {
             if (request == null) {
                 return ResponseEntity.badRequest().body("Datele lipsesc!");
             }
-            // Insert in tabelele Clienti + Utilizatori (doar clientii isi pot face conturi)
+            // insert in tabelele Clienti + Utilizatori (doar clientii isi pot face conturi)
             User created = authService.signup(request);
 
-            // Construiesc raspunsul JSON pentru a loga utilizatorul automat dupa inregistrare
+            // construiesc raspunsul JSON pentru a loga utilizatorul automat dupa inregistrare
             Map<String, Object> response = new java.util.HashMap<>();
             response.put("utilizatorID", created.getUtilizatorID());
             response.put("email", created.getEmail());

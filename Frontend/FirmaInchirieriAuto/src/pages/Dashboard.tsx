@@ -120,7 +120,7 @@ export default function DashboardManager() {
             <div className={styles.contentGrid}>
               <div className={styles.section}>
                 <h3 className={styles.sectionTitle}>
-                  🏆 Top 3 cele mai închiriate mașini
+                  Top 3 cele mai închiriate mașini
                 </h3>
                 <div>
                   {stats.topMasini.map((item: any, index: number) => (
@@ -139,9 +139,7 @@ export default function DashboardManager() {
 
               {/* VENIT PE CATEGORII */}
               <div className={styles.section}>
-                <h3 className={styles.sectionTitle}>
-                  💰 Venituri per categorie
-                </h3>
+                <h3 className={styles.sectionTitle}>Venituri per categorie</h3>
                 <div>
                   {stats.venitCategorii.map((item: any, index: number) => (
                     <div key={index} className={styles.listItem}>
@@ -155,7 +153,7 @@ export default function DashboardManager() {
             </div>
 
             <div className={styles.section} style={{ marginTop: "30px" }}>
-              <h3 className={styles.sectionTitle}>📉 Mașini neînchiriate</h3>
+              <h3 className={styles.sectionTitle}>Mașini neînchiriate</h3>
 
               <div
                 style={{
@@ -199,7 +197,7 @@ export default function DashboardManager() {
                     opacity: loadingRaport ? 0.7 : 1,
                   }}
                 >
-                  {loadingRaport ? "Se procesează..." : "Generează Raport"}
+                  {loadingRaport ? "Se procesează..." : "Generează raport"}
                 </button>
               </div>
 

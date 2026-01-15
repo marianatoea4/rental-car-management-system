@@ -6,6 +6,7 @@ import styles from "./Masini.module.css";
 import { MasinaModal } from "../components/MasinaModal";
 import { RentModal } from "../components/RentModal";
 import { rentalService } from "../services/rentalService";
+import { ConfirmModal } from "../components/ConfirmModal";
 
 const Masini: React.FC = () => {
   const [masini, setMasini] = useState<Masina[]>([]);
@@ -14,9 +15,13 @@ const Masini: React.FC = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCar, setEditingCar] = useState<Masina | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [isRentModalOpen, setIsRentModalOpen] = useState(false);
   const [rentCar, setRentCar] = useState<Masina | null>(null);
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [masinaDeSters, setMasinaDeSters] = useState<Masina | null>(null);
 
   const user = getLoggedUser();
   const isAdminOrAgent = user?.rol === "MANAGER" || user?.rol === "AGENT";
@@ -25,7 +30,16 @@ const Masini: React.FC = () => {
   const fetchCars = async (sortValue = "") => {
     setLoading(true);
     const onlyAvailable = isClient;
-    const data = await carService.getAllCars(sortValue, onlyAvailable);
+    let data = await carService.getAllCars(sortValue, onlyAvailable);
+    // const data = await carService.getAllCars(sortValue, onlyAvailable);
+
+    if (onlyAvailable && sortValue) {
+      if (sortValue === "pret_crescator") {
+        data.sort((a: Masina, b: Masina) => a.pretZi - b.pretZi);
+      } else if (sortValue === "pret_descrescator") {
+        data.sort((a: Masina, b: Masina) => b.pretZi - a.pretZi);
+      }
+    }
     setMasini(data);
     setLoading(false);
   };
@@ -41,41 +55,48 @@ const Masini: React.FC = () => {
   };
 
   const handleAddClick = () => {
+    setFormError(null);
     setEditingCar(null);
     setIsModalOpen(true);
   };
 
   const handleEditClick = (masina: Masina) => {
+    setFormError(null);
     setEditingCar(masina);
     setIsModalOpen(true);
   };
 
   const handleSaveCar = async (carData: Partial<Masina>) => {
     try {
+      setFormError(null);
       if (editingCar) {
         await carService.updateCar(editingCar.masinaID, carData);
-        alert("Mașina actualizată cu succes!");
       } else {
         await carService.createCar(carData);
-        alert("Mașina adăugată cu succes!");
       }
       setIsModalOpen(false);
       fetchCars(sortOption);
     } catch (e: any) {
-      alert("Eroare: " + e.message);
+      setFormError(e.message);
     }
   };
 
-  const handleDeleteClick = async (masina: Masina) => {
-    if (
-      window.confirm(`Ești sigur că vrei să ștergi mașina ${masina.marca}?`)
-    ) {
-      try {
-        await carService.deleteCar(masina.masinaID);
-        fetchCars(sortOption);
-      } catch (error: any) {
-        alert("Eroare: " + error.message);
-      }
+  const handleDeleteClick = (masina: Masina) => {
+    setMasinaDeSters(masina);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!masinaDeSters) return;
+
+    try {
+      await carService.deleteCar(masinaDeSters.masinaID);
+      fetchCars(sortOption);
+    } catch (error: any) {
+      alert("Eroare la ștergere: " + error.message);
+    } finally {
+      setIsDeleteModalOpen(false);
+      setMasinaDeSters(null);
     }
   };
 
@@ -89,14 +110,11 @@ const Masini: React.FC = () => {
 
     console.log("User Logat:", user);
 
-    // --- MODIFICAREA ESTE AICI ---
-    // Luam explicit clientID, deoarece baza de date cere FK catre Clienti
-    // (user as any) este necesar daca TypeScript nu stie ca user are clientID
     const idClientReal = (user as any).clientID;
 
     if (!idClientReal) {
       alert(
-        "Eroare: Nu am putut identifica ID-ul de Client. Te rugăm să te reautentifici."
+        "Eroare: Nu am putut identifica ID-ul de client. Te rugăm să te reautentifici."
       );
       return;
     }
@@ -104,7 +122,7 @@ const Masini: React.FC = () => {
     try {
       const inchiriereData = {
         masinaID: rentCar.masinaID,
-        clientID: idClientReal, // Folosim ID-ul corect
+        clientID: idClientReal,
         dataInceput: start,
         dataFinal: end,
       };
@@ -120,7 +138,6 @@ const Masini: React.FC = () => {
 
   return (
     <div className={styles.container}>
-      {/* HEADER */}
       <div className={styles.header}>
         <h1 className={styles.title}>Mașinile parcului auto</h1>
 
@@ -134,7 +151,6 @@ const Masini: React.FC = () => {
         )}
       </div>
 
-      {/* SORTARE */}
       <div
         style={{
           display: "flex",
@@ -159,7 +175,6 @@ const Masini: React.FC = () => {
         </select>
       </div>
 
-      {/* GRID MASINI */}
       {loading ? (
         <p style={{ textAlign: "center" }}>Se încarcă mașinile...</p>
       ) : (
@@ -171,7 +186,6 @@ const Masini: React.FC = () => {
                   {masina.marca} {masina.model}
                 </h2>
                 <span className={styles.badge}>
-                  {/* Afisam numele categoriei daca exista in DTO, altfel ID-ul */}
                   {masina.numeCategorie || `Cat: ${masina.categorieID}`}
                 </span>
               </div>
@@ -206,10 +220,8 @@ const Masini: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  // Butonul de Client
                   <button
                     className={`${styles.button} ${styles.rentBtn || ""}`}
-                    // Asigura-te ca ai stilul .rentBtn in CSS (e.g. verde), altfel va lua stilul .button
                     style={{
                       backgroundColor: "#27ae60",
                       color: "white",
@@ -234,20 +246,27 @@ const Masini: React.FC = () => {
         </p>
       )}
 
-      {/* MODAL ADMIN */}
       <MasinaModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveCar}
         masinaDeEditat={editingCar}
+        errorMessage={formError}
       />
 
-      {/* MODAL CLIENT (NOU) */}
       <RentModal
         isOpen={isRentModalOpen}
         onClose={() => setIsRentModalOpen(false)}
         masina={rentCar}
         onConfirm={handleConfirmRent}
+      />
+
+      <ConfirmModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        title="Ștergere mașină"
+        message={`Ești sigur că vrei să ștergi definitiv mașina ${masinaDeSters?.marca} ${masinaDeSters?.model}?`}
       />
     </div>
   );

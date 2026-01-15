@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { getLoggedUser } from "../services/authService";
-import type { Angajat } from "../types/Angajat";
-import styles from "./Clienti.module.css";
 import { employeeService } from "../services/employeeService";
 import { AngajatModal } from "../components/AngajatModal";
+import { ConfirmModal } from "../components/ConfirmModal";
+import type { Angajat } from "../types/Angajat";
+import styles from "./Clienti.module.css";
 
 export default function Angajati() {
   const user = getLoggedUser();
@@ -16,6 +17,9 @@ export default function Angajati() {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [angajatDeSters, setAngajatDeSters] = useState<Angajat | null>(null);
 
   const renderSafe = (val: string | number | null | undefined) => {
     if (val === null || val === undefined || val === "") return "-";
@@ -35,7 +39,8 @@ export default function Angajati() {
     setLoading(true);
     try {
       const data = await employeeService.getAll(search, sortOption);
-      setAngajati(data);
+      const dataFiltrata = data.filter((ang) => ang.angajatID !== 1);
+      setAngajati(dataFiltrata);
     } catch (err) {
       console.error(err);
     } finally {
@@ -51,6 +56,7 @@ export default function Angajati() {
     setExpandedId(expandedId === id ? null : id);
   };
 
+  /*
   const handleDelete = async (id: number) => {
     if (
       window.confirm("Ești sigur că vrei să concediezi (ștergi) acest angajat?")
@@ -61,6 +67,24 @@ export default function Angajati() {
       } catch (e: any) {
         alert("Eroare: " + e.message);
       }
+    }
+  }; */
+  const handleDeleteClick = (angajat: Angajat) => {
+    setAngajatDeSters(angajat);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!angajatDeSters) return;
+
+    try {
+      await employeeService.deleteAngajat(angajatDeSters.angajatID);
+      fetchData();
+    } catch (error: any) {
+      alert("Eroare la ștergere: " + error.message);
+    } finally {
+      setIsDeleteModalOpen(false);
+      setAngajatDeSters(null);
     }
   };
 
@@ -191,7 +215,7 @@ export default function Angajati() {
 
                   <button
                     className={styles.deleteBtn}
-                    onClick={() => handleDelete(ang.angajatID)}
+                    onClick={() => handleDeleteClick(ang)}
                   >
                     Concediază angajatul
                   </button>
@@ -207,6 +231,14 @@ export default function Angajati() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleAdd}
+      />
+
+      <ConfirmModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        title="Concediere angajat"
+        message={`Ești sigur că vrei să concediezi angajatul ${angajatDeSters?.nume} ${angajatDeSters?.prenume}? Această acțiune este ireversibilă.`}
       />
     </div>
   );
